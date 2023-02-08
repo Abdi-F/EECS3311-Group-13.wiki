@@ -37,6 +37,8 @@ This document visualizes the ideal appearance of the application and its UI. It 
 * [Application UI.png](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/documentation/Application%20UI.png): The overarching design and usage pattern of the application. Many of these features will be implemented in the later iterations (Iteration 2/3)
 ### Meeting Log
 This documentation records meeting discussions, important decisions related to the progress of the project, division of work, or design choices. It also records how developer tasks were specified and both their estimated and actual implementation times. This document can be found here: [Development Log.txt](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/documentation/Development%20Log.txt) 
+### Design Choices Document
+This document outlines how the application was built with awareness of the SOLID design principle in mind. It explains for each principle, how it was applied to the design of the application and why the overall application obeys these guidelines. This document can be found here: [Design Choices.md](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/documentation/Design%20Choices.md).
 
 ## Production Timeline
 ### Iteration #01
