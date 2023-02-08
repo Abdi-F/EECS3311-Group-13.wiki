@@ -7,10 +7,22 @@ As of the first iteration, the SFIS application is capable of storing and keepin
 In the near future, we also plan to provide the user the ability to remove items from the fridge once they have been depleted to prevent excess clutter. In case that the user has a full fridge, no need to scroll through all your items! Simply use our search functionality to easily find what your looking for. Whether you'd like to see as many items as possible at once or you'd prefer an eye-pleasing layout, we've got you covered. Just toggle 'Compressed'/'Expressive' View to your liking. Please look forward to these dynamic features coming to a release in the coming weeks!
 
 ## Multi-layered Architecture (Encapsulated in Packages)
-### ApplicationLayer
+### Application Layer 
+This package contains the App class ([App.java](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/SFIS/src/appLayer/App.java)) which is responsible for starting up the application and initializing all required Domain and View/Controller objects to produce a working GUI for the user. This package can be found here: [appLayer] (https://github.com/Abdi-F/EECS3311-Group-13/tree/main/SFIS/src/appLayer).
+
 ### PresentationLayer
+This package is responsible for displaying the application to the user and managing user input by communicating with the domainLayer. In other words, this class is solely responsible for the GUI of this application. This package can be found here: [presentationLayer](https://github.com/Abdi-F/EECS3311-Group-13/tree/main/SFIS/src/presentationLayer).
+
 ### PersistenceLayer
+The PersistenceLayer package is all about data access and management. Through this layer the app will be able to store data either locally or on the server. This serves 2 main purposes: 
+1) User data is stored and fetched locally in order for the app to remember what the user had stored in their fridge previously.
+2) A database is built and accessed for data that doesn't pertain specifically to the user. This includes a list of items that an individual can store in their fridge, so the user doesn't need to manually create their own item for each food/drink in their fridge. 
+
+As the application expands, the implementation of these databases will change and their usages will expand. 
+In order to facilitate this functionality, the DB Interface ([DB.java](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/SFIS/src/persistenceLayer/DB.java)) is used to abstract calls to the database. The FridgeDatabase ([FridgeDatabase.java](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/SFIS/src/persistenceLayer/FridgeDatabase.java)) and ItemDatabase ([ItemDatabase.java](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/SFIS/src/persistenceLayer/ItemDatabase.java)) implement the functionality to access the fridge items the user owns, and the list of food items available to be added to the fridge, respectively. This package can be found here: [persistenceLayer](https://github.com/Abdi-F/EECS3311-Group-13/tree/main/SFIS/src/persistenceLayer).
+
 ### DomainLayer
+This package is where the bulk of the computation is performed. It manages what the user has in their fridge ([Fridge.java](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/SFIS/src/domainLayer/Fridge.java)) and provides a medium ([DBProxy.java](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/SFIS/src/domainLayer/DBProxy.java)) with which clients can access the database functionality. It also manages and manipulates individual food items using the abstraction provided by the StoredItem ([StoredItem.java](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/SFIS/src/domainLayer/StoredItem.java)) class. If you're wondering how this application is managing all of its information, then this [domainLayer](https://github.com/Abdi-F/EECS3311-Group-13/tree/main/SFIS/src/domainLayer) package is what you're looking for.
 
 ## Documentation
 All documentation for our application can be found under our document folder found [here](https://github.com/Abdi-F/EECS3311-Group-13/tree/main/documentation) 
