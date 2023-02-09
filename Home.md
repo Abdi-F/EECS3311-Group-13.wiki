@@ -44,7 +44,8 @@ This document outlines how the application was built with awareness of the SOLID
 The project has been split into 3 releases each of which iterates and improves on the previous release.
 ### Iteration #01
 This release has come out on February 10, 2023. In this release, the user is able to view items in a fridge and add to their fridge either by choosing some food/drink items from a provided list or by defining their own. 
-* The codebase is able to support both search, add, remove and view functionality of the big user stories for iteration 1 in the domainLayer. * The database has been stubbed, so sample data is used instead of real user data and the data does not persist.
+* The codebase is able to support both search, add, remove and view functionality of the big user stories for iteration 1 in the domainLayer.
+* The database has been stubbed, so sample data is used instead of real user data and the data does not persist.
 * The documentation that has been created in this iteration: UI Design, Architecture Design, Initial Meeting Log, Design Choices Document, Class Diagrams.
 * An initial executable has been released.
 
