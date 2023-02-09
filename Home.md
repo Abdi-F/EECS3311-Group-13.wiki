@@ -41,4 +41,10 @@ This documentation records meeting discussions, important decisions related to t
 This document outlines how the application was built with awareness of the SOLID design principle in mind. It explains for each principle, how it was applied to the design of the application and why the overall application obeys these guidelines. This document can be found here: [Design Choices.md](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/documentation/Design%20Choices.md).
 
 ## Production Timeline
+The project has been split into 3 releases each of which iterates and improves on the previous release.
 ### Iteration #01
+This release has come out on February 10, 2023. In this release, the user is able to view items in a fridge and add to their fridge either by choosing some food/drink items from a provided list or by defining their own. 
+* The codebase is able to support both search, add, remove and view functionality of the big user stories for iteration 1 in the domainLayer. * The database has been stubbed, so sample data is used instead of real user data and the data does not persist.
+* The documentation that has been created in this iteration: UI Design, Architecture Design, Initial Meeting Log, Design Choices Document, Class Diagrams.
+* An initial executable has been released.
+
