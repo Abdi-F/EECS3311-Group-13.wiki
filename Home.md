@@ -39,6 +39,10 @@ This document visualizes the ideal appearance of the application and its UI. It 
 This documentation records meeting discussions, important decisions related to the progress of the project, division of work, or overarching design choices. It also records how developer tasks were specified and both their estimated and actual implementation times. This document can be found here: [Development Log.txt](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/documentation/Development%20Log.txt) 
 ### Design Choices Document
 This document outlines how the application was built with awareness of the SOLID design principle in mind. It explains for each principle, how it was applied to the design of the application and why the overall application obeys these guidelines. This document can be found here: [Design Choices.md](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/documentation/Design%20Choices.md).
+### Domain-level Class Diagrams
+This document visualizes the structure and design of the Classes used to build the applications and how they are interconnected using the UML standard. The focus of this document is on the domain-logic of the application, so the Presentation and Persistence Layers are abstracted. This document can be found here: [SFIS DomainLayer Class Diagram.png](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/documentation/SFIS%20DomainLayer%20Class%20Diagram.png).
+### Planning Document 
+This documentation holds a breakdown of the application's uses in big user stories and outlines a plan for the Agile Development Process that developers will follow an incremental fashion to release features. It also outlines the purpose, goal and vision of the project in a Vision Statement. This document can be be found here: [EECS 3311 - Planning Document.pdf](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/documentation/EECS%203311%20-%20Planning%20Document.pdf)
 
 ## Production Timeline
 The project has been split into 3 releases each of which iterates and improves on the previous release.
