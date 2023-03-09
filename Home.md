@@ -6,12 +6,21 @@ On this Wiki page, you can explore the design and overall architecture of this a
 As of the first iteration, the SFIS application is capable of storing and keeping track of what the user has in their fridge. The user can add items for a provided list which includes the main necessities people, but if the desired item doesn't exist amongst these items the user may also manually define their own item! To ensure that the fridge stays up to date, the user is able to increment and decrement how much of the item is currently in the fridge based on their consumption. 
 In the near future, we also plan to provide the user the ability to remove items from the fridge once they have been depleted to prevent excess clutter. In case that the user has a full fridge, no need to scroll through all your items! Simply use our search functionality to easily find what your looking for. Whether you'd like to see as many items as possible at once or you'd prefer an eye-pleasing layout, we've got you covered. Just toggle 'Compressed'/'Expressive' View to your liking. Please look forward to these dynamic features coming to a release in the coming weeks!
 
+### Update (Iteration 2)
+The application now provides the complete viewing and item removal functionality as described above. Additionally, users have access to many new features:
+- Sorting their items alphabetically or based on how close they are to running out to supplement the search as a means to find what they are looking for more easily. 
+- The application is now capable of recording and tracking expiry dates for items and notifies the user when items approach expiry.
+- Recording the use's favorite items that they would want to have stocked fully in their fridge to help as a reminder when making their grocery list.
+- Creating and exporting a grocery list to take with you to the store analogous to a checklist of sorts.
+
 ## Multi-layered Architecture (Encapsulated in Packages)
 ### Application Layer 
 This package contains the App class ([App.java](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/SFIS/src/appLayer/App.java)) which is responsible for starting up the application and initializing all required Domain and View/Controller objects to produce a working GUI for the user. This package can be found here: [appLayer] (https://github.com/Abdi-F/EECS3311-Group-13/tree/main/SFIS/src/appLayer).
 
 ### PresentationLayer
-This package is responsible for displaying the application to the user and managing user input by communicating with the domainLayer. In other words, this class is solely responsible for the GUI of this application. This package can be found here: [presentationLayer](https://github.com/Abdi-F/EECS3311-Group-13/tree/main/SFIS/src/presentationLayer).
+This package is responsible for displaying the application to the user and managing user input by communicating with the domainLayer. In other words, this class is solely responsible for the GUI of this application. This package can be found here: [presentationLayer](https://github.com/Abdi-F/EECS3311-Group-13/tree/main/SFIS/src/presentationLayer). 
+
+*Edit (Iteration 2):* Now has a subpackage called **swingExtensions** which holds many classes that are an extension of the Swing library classes that simplify the creation and usage of Swing objects.
 
 ### PersistenceLayer
 The PersistenceLayer package is all about data access and management. Through this layer the app will be able to store data either locally or on the server. This serves 2 main purposes: 
@@ -23,6 +32,13 @@ In order to facilitate this functionality, the DB Interface ([DB.java](https://g
 
 ### DomainLayer
 This package is where the bulk of the computation is performed. It manages what the user has in their fridge ([Fridge.java](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/SFIS/src/domainLayer/Fridge.java)) and provides a medium ([DBProxy.java](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/SFIS/src/domainLayer/DBProxy.java)) with which clients can access the database functionality. It also manages and manipulates individual food items using the abstraction provided by the StoredItem ([StoredItem.java](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/SFIS/src/domainLayer/StoredItem.java)) class. If you're wondering how this application is managing all of its information, then this [domainLayer](https://github.com/Abdi-F/EECS3311-Group-13/tree/main/SFIS/src/domainLayer) package is what you're looking for.
+
+
+## Dependencies:
+### JUnit
+Wide-variety of testing API calls that aid in both unit and integration testing.
+### JDBC
+SQL library for Java to implement the persistent storage of the application and ensure retention of user data between sessions.
 
 ## Documentation
 All documentation for our application can be found under our document folder found [here](https://github.com/Abdi-F/EECS3311-Group-13/tree/main/documentation) 
@@ -52,4 +68,17 @@ This release has come out on February 10, 2023. In this release, the user is abl
 * The database has been stubbed, so sample data is used instead of real user data and the data does not persist.
 * The documentation that has been created in this iteration: UI Design, Architecture Design, Initial Meeting Log, Design Choices Document, Class Diagrams.
 * An initial executable has been released.
+### Iteration #02
+This release has come out on March 10, 2023. This release covers some GUI functionality leftover from Iteration 1, 4 key new features, application adjustments requested by clients, and test/database development.
+* The program now supports the GUI functionality to remove items from the fridge, and view their items in a more spacious layout called 'Expressive View'.
+* 4 Key New Features: sorting of Fridge items, assigning of Expiry Dates, setting 'Favorited Items', generating/printing a Grocery List.
+* Client Requested Adjustments: 
+** Item Increment Bugfix
+** Clearing input from fields on form submission
+** Prevent multiple windows Quality of Life Change
+** [New User Story] Let user freely browse through database catalogue items without needing to search
+* Unit-testing for domain level classes and integration testing to integrate the Database securely into the system.
+* Implementing actual database access logic with MySQL and appropriate login functionality to access the database as a user.
+** Extended the Database to support storage of 'Favorites List' and addition of Expiry Dates
+
 
