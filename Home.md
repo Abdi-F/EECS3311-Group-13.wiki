@@ -35,10 +35,12 @@ This package is where the bulk of the computation is performed. It manages what 
 
 
 ## Dependencies:
-### JUnit
+### JUnit 5 (Jupiter)
 Wide-variety of testing API calls that aid in both unit and integration testing.
-### JDBC
+### JDBC 8.0.32
 SQL library for Java to implement the persistent storage of the application and ensure retention of user data between sessions.
+### MySQL Installation on Local Machinee
+
 
 ## Documentation
 All documentation for our application can be found under our document folder found [here](https://github.com/Abdi-F/EECS3311-Group-13/tree/main/documentation) 
