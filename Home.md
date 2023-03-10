@@ -60,7 +60,7 @@ This document outlines how the application was built with awareness of the SOLID
 ### Domain-level Class Diagrams
 This document visualizes the structure and design of the Classes used to build the applications and how they are interconnected using the UML standard. The focus of this document is on the domain-logic of the application, so the Presentation and Persistence Layers are abstracted. This document can be found here: [SFIS DomainLayer Class Diagram.png](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/documentation/SFIS%20DomainLayer%20Class%20Diagram.png).
 ### Planning Document 
-This documentation holds a breakdown of the application's uses in big user stories and outlines a plan for the Agile Development Process that developers will follow an incremental fashion to release features. It also outlines the purpose, goal and vision of the project in a Vision Statement. This document can be be found here: [EECS 3311 - Planning Document.pdf](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/documentation/EECS%203311%20-%20Planning%20Document.pdf)
+This documentation holds a breakdown of the application's uses in big user stories and outlines a plan for the Agile Development Process that developers will follow an incremental fashion to release features. It also outlines the purpose, goal and vision of the project in a Vision Statement. This document can be be found here: [EECS 3311 - Planning Document (Iteration 2 Modified).pdf](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/documentation/EECS%203311%20-%20Planning%20Document%20(Iteration%202%20Modified).pdf)
 
 ## Production Timeline
 The project has been split into 3 releases each of which iterates and improves on the previous release.
