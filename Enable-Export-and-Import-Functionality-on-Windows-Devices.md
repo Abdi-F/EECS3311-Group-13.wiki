@@ -1,0 +1,1 @@
+Utilize [this link](https://dev.mysql.com/doc/mysql-windows-excerpt/5.7/en/mysql-installation-windows-path.html) to enable export functionality on windows devices, mysql must be added to windows command line path for function to work. Feature works as is on mac and linux devices. 
