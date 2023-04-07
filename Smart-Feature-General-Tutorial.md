@@ -14,4 +14,4 @@ The one issue with a purely automatic model is that it can't possibly be fully a
   - In this mode the user has no finished adjust the fridge for the changes applied by the smart feature. The user can now only increment the item stocks in the case that they go grocery shopping today. All restockings will be recorded for the day that they are made. In order to return to Mode 1 toggle the same button which would now be labeled with 'Adjust Yesterday's Consumption'.
 
 
-**And that's all.** Please refer back to this wiki page if you forget the usage pattern of this very convenient feature. The app will also give you hints in th
+**And that's all.** Please refer back to this wiki page if you forget the usage pattern of this very convenient feature. The app will also give you hints in the form of popup notifications on how to use this feature so make sure not to overlook those.
