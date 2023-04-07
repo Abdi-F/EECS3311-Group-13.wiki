@@ -13,14 +13,34 @@ The application now provides the complete viewing and item removal functionality
 - Recording the use's favorite items that they would want to have stocked fully in their fridge to help as a reminder when making their grocery list.
 - Creating and exporting a grocery list to take with you to the store analogous to a checklist of sorts.
 
+### Update (Iteration 3)
+The application provides some advanced features to really suit the users needs:
+- Enabling a smart feature which will automatically deduct the stock of items daily based on user food consumption habits. The user can manually adjust these amounts in case of inconsistencies with the actual fridge which will in turn help the smart feature be more accurate in the future.
+- Being able to export certain parts of user data to share your data and also backup your data in case of any unfortunate incidents with the PC currently running the software.
+- A settings menu to adapt to user preferences such as:
+  - How soon to notify a user when an item approaches expiry
+  - Toggling the smart feature
+  - Under what threshold should low stock items be placed in the grocery list.
+- Being able to see the consumption history which can be useful to track how much you consume, what you eat, and how much you are restocking on a weekly basis. These can aid in making healthier food decisions as well.
+- View a variety of recipes and if the current fridge is capable of sufficient in stock of certain ingredients for these recipes to be followed.
+
 ## Multi-layered Architecture (Encapsulated in Packages)
 ### Application Layer 
-This package contains the App class ([App.java](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/SFIS/src/appLayer/App.java)) which is responsible for starting up the application and initializing all required Domain and View/Controller objects to produce a working GUI for the user. This package can be found here: [appLayer] (https://github.com/Abdi-F/EECS3311-Group-13/tree/main/SFIS/src/appLayer).
+This package contains the App class ([App.java](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/SFIS/src/appLayer/App.java)) which is responsible for starting up the application and initializing all required Domain and View/Controller objects to produce a working GUI for the user. It also contains the StubbedApp class mainly used to test UI features without worry about integration with the database. Lastly, it contains the ChronoStubbedApp which allows the user to manually move forward the date which is helpful in testing of time-sensitive features such as user history and the smart feature. This package can be found here: [appLayer] (https://github.com/Abdi-F/EECS3311-Group-13/tree/main/SFIS/src/appLayer).
+
 
 ### PresentationLayer
 This package is responsible for displaying the application to the user and managing user input by communicating with the domainLayer. In other words, this class is solely responsible for the GUI of this application. This package can be found here: [presentationLayer](https://github.com/Abdi-F/EECS3311-Group-13/tree/main/SFIS/src/presentationLayer). 
 
 *Edit (Iteration 2):* Now has a subpackage called **swingExtensions** which holds many classes that are an extension of the Swing library classes that simplify the creation and usage of Swing objects.
+
+*Edit (Iteration 3):* This layer now uses only 1 window (JFrame) to display its content which is hosted by the AppWindow class. It is a stack-based implementation. Additionally the home page (HomePageWindow class) has been redesigned to be a redirect page consisting of various buttons to access the actual features of the application. The 6 main features are hosted in the following UI classes:
+- mainWindow.java (Your Fridge and Groceries)
+- FavoritesView.java (Favorited List)
+- HistoryView.java (Consumption History)
+- SettingsView.java (User Settings/Preferences)
+- ExportImportView.java (Data Backup)
+- RecipeView.java (Recipe Recommendations)
 
 ### PersistenceLayer
 The PersistenceLayer package is all about data access and management. Through this layer the app will be able to store data either locally or on the server. This serves 2 main purposes: 
@@ -30,9 +50,12 @@ The PersistenceLayer package is all about data access and management. Through th
 As the application expands, the implementation of these databases will change and their usages will expand. 
 In order to facilitate this functionality, the DB Interface ([DB.java](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/SFIS/src/persistenceLayer/DB.java)) is used to abstract calls to the database. The FridgeDatabase ([FridgeDatabase.java](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/SFIS/src/persistenceLayer/FridgeDatabase.java)) and ItemDatabase ([ItemDatabase.java](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/SFIS/src/persistenceLayer/ItemDatabase.java)) implement the functionality to access the fridge items the user owns, and the list of food items available to be added to the fridge, respectively. This package can be found here: [persistenceLayer](https://github.com/Abdi-F/EECS3311-Group-13/tree/main/SFIS/src/persistenceLayer).
 
+*Edit (Iteration 3):* This layer is now split into [Name]StubDB and [Name]RealDB classes where [Name] are all the major features requiring Database access such as 'Fridge', 'Favorites', 'Groceries', 'History', 'Settings'. The StubDB and RealDB classes act mostly as call redirectors to the classes associated with data access specific to one of the SQL tables.
+
 ### DomainLayer
 This package is where the bulk of the computation is performed. It manages what the user has in their fridge ([Fridge.java](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/SFIS/src/domainLayer/Fridge.java)) and provides a medium ([DBProxy.java](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/SFIS/src/domainLayer/DBProxy.java)) with which clients can access the database functionality. It also manages and manipulates individual food items using the abstraction provided by the StoredItem ([StoredItem.java](https://github.com/Abdi-F/EECS3311-Group-13/blob/main/SFIS/src/domainLayer/StoredItem.java)) class. If you're wondering how this application is managing all of its information, then this [domainLayer](https://github.com/Abdi-F/EECS3311-Group-13/tree/main/SFIS/src/domainLayer) package is what you're looking for.
 
+*Edit (Iteration 2)*: The Fridge class was refactored into the ItemManager class so that other similar logic could extend this new class to follow the Open/Closed Principle. The Fridge class was made to extend ItemManager and some new classes that did the same were GroceryList, Recipe, FavoritesList. Additionally a new set of classes was introduced to support different sorting algorithms using the Strategy Design Pattern.
 
 ## Dependencies:
 ### JUnit 5 (Jupiter)
