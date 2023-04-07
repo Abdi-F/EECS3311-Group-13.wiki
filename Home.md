@@ -62,7 +62,20 @@ This package is where the bulk of the computation is performed. It manages what 
 Wide-variety of testing API calls that aid in both unit and integration testing.
 ### JDBC 8.0.32
 SQL library for Java to implement the persistent storage of the application and ensure retention of user data between sessions.
-### MySQL Installation on Local Machinee
+### MySQL Installation on Local Machine
+Requires the setup of the `mysqldump` command. The file path to the bin directory where the mysqldump executable is located must be added to the PATH environment system variable on Windows systems.
+### iText7.2.5 (Java PDF Library)
+Required jar files: (All of these can be found under the SFIS/lib directory of the project)
+- Commons
+- IO
+- Kernel
+- Layout
+- Additional Dependencies Required by iText likely for logging purposes:
+  - log4j-1.2.16
+  - slf4j-api-1.7.9
+  - slf4j-log5j12-1.7.9
+### Java 9 or newer
+To be able to run the .jar application.
 
 
 ## Documentation
@@ -105,5 +118,10 @@ This release has come out on March 10, 2023. This release covers some GUI functi
 * Unit-testing for domain level classes and integration testing to integrate the Database securely into the system.
 * Implementing actual database access logic with MySQL and appropriate login functionality to access the database as a user.
 ** Extended the Database to support storage of 'Favorites List' and addition of Expiry Dates
-
+### Iteration #03
+This release has come out on April 7. 2023. It covers entirely new advanced functionality to increase user convenience. 5 main features were supported by this  iteration and bugs reported by the QA team were all addressed and resolved. Additionally, 3 major refactoring (and other minor ones) were undergone during this iteration to better the overall system design and reduce technical debt.
+* 5 Main Features: Setting User Preferences, Tracking and Viewing Consumption History, Export/Import Data (mainly for Backing up data), Recipe Recommendations, Smart Feature for Automatic Stock Adjustments.
+* User Input Cleanups to prevent misuse of system and/or bugs due to unexpected input from the user end.
+* Applying heavy refactoring to the Database and GUI to reduce duplicate code, increase modularity, maintainability and reduce some unnecessary coupling.
+* Designing manual end-to-end consumer tests that can be performed algorithmically by users following precise instructions.
 
